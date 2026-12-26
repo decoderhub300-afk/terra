@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Ridge Runner offroad</title>
+my 2nd car dint have a roof make it and keep all things same also make all 3 cars different one super car one range rover one jeep <!doctype html><html lang="en"><head><meta charset="utf-8"><title>Ridge Runner offroad</title>
 <meta name="claude:search" content="A 3D open-world offroad driving game for phones. Drive a 4x4 over hills, a river, muddy dirt roads and forest with touch controls, and switch between day, sunset and rain.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <style>
@@ -36,7 +36,7 @@ button{font-size:12px!important;border-width:2px!important;border-radius:14px;op
 #menu button.on{background:#e86a10;border-color:#fff}#menu #go{background:#14a04a;padding:10px 48px!important;font-size:20px!important}
 body.menu>button,body.menu #dial,body.menu #keys{display:none!important}
 </style></head><body class="menu"><div id="load">RIDGE RUNNER<i></i><small>Building the world…</small></div>
-<div id="menu"><h1>Choose your car</h1><div><button id="c0">Ridge 4×4<small>Balanced</small></button><button id="c1">Dune Racer<small>Fastest</small></button><button id="c2">Trail Beast<small>Most grip</small></button></div><button id="go">START</button></div><div id="hud">0 km/h</div>
+<div id="menu"><h1>Choose your car</h1><div><button id="c0">Supercar<small>Lightning fast · low stance</small></button><button id="c1">Range Rover<small>Luxury 4×4 · roofed SUV</small></button><button id="c2">Jeep Wrangler<small>Trail-ready · maximum grip</small></button></div><button id="go">START</button></div><div id="hud">0 km/h</div>
 <button id="L" style="left:12px;bottom:20px" aria-label="Steer left">◀</button><button id="R" style="left:94px;bottom:20px" aria-label="Steer right">▶</button>
 <button id="N" style="right:12px;bottom:170px">Nitro</button><button id="B" style="right:94px;bottom:20px">Brake</button><button id="G" style="right:12px;bottom:20px;height:110px">Gas</button>
 <button class="t" id="sun" style="right:12px">Sunset</button><button class="t" id="wet" style="right:90px">Clear</button><button class="t" id="rst" style="right:168px">Reset</button><button class="t" id="view" style="right:12px;top:calc(58px + env(safe-area-inset-top,0px))">View</button>
@@ -81,7 +81,7 @@ const std=o=>new T.MeshStandardMaterial(o);
 const ground=std({vertexColors:true,normalMap:gritN,roughnessMap:orm,roughness:1,metalness:0});
 const rockM=std({color:0xa89c8c,normalMap:gritN,roughnessMap:orm,metalness:0});
 const metal=std({color:0x999999,metalness:1,metalnessMap:orm,roughnessMap:orm,roughness:.7,normalMap:gritN});
-const bark=std({color:0x3a2517}),leafT=tex(128,(u,v)=>{const n=noise(u*24,v*24);return [35+n*50,85+n*80,15+n*20]}),leaf=std({map:leafT,alphaTest:.5,side:T.DoubleSide,roughness:.8}),tuftM=std({color:0x6fae22,roughness:.9}),tuftG=new T.ConeGeometry(.3,.8,4,1,true).translate(0,.4,0);
+const bark=std({color:0x3a2517}),leafT=tex(128,(u,v)=>{const n=noise(u*24,v*24);return [22+n*58,72+n*105,12+n*28]}),leaf=std({map:leafT,alphaTest:.5,side:T.DoubleSide,roughness:.8}),tuftM=std({color:0x6fae22,roughness:.9}),tuftG=new T.ConeGeometry(.3,.8,4,1,true).translate(0,.4,0);
 const mesh=(g,m,p,x=0,y=0,z=0)=>{const o=new T.Mesh(g,m);o.position.set(x,y,z);p.add(o);return o};
 const box=(w,h,d)=>new T.BoxGeometry(w,h,d);
 // interior mapping: a fake room ray-cast inside a flat-shaded box
@@ -118,10 +118,10 @@ const many=(g,m,list,parent)=>{if(!list.length)return;const o=new T.InstancedMes
 const stZ=z=>30+300*M.round((z-30)/300);
 function build(i,j){const cx=i*64+32,cz=j*64+32,trees=[],oak=[],rocks=[],tufts=[],sol=[],z0=j*64,z1=z0+64,onX=x=>x>=i*64&&x<i*64+64;
 seed=(hash(i,j)*2e9|0)+1;
-for(let k=0;k<34;k++){const x=rnd()*64-32,z=rnd()*64-32,wx=x+cx,wz=z+cz,y=H(wx,wz),s=.7+rnd()*.8,sz=stZ(wz);
+for(let k=0;k<58;k++){const x=rnd()*64-32,z=rnd()*64-32,wx=x+cx,wz=z+cz,y=H(wx,wz),s=.7+rnd()*.8,sz=stZ(wz);
 if(M.abs(wx-roadX(wz))<8||y<.4||M.hypot(wx-roadX(sz)-11,wz-sz)<13)continue;const rock=k<4;(rock?rocks:k%3?trees:oak).push({x,y:y-.35,z,s});sol.push({x:wx,z:wz,r:rock?s*.9:s*.35})}
-for(let k=0;k<130;k++){const x=rnd()*64-32,z=rnd()*64-32,y=H(x+cx,z+cz);if(M.abs(x+cx-roadX(z+cz))>7&&y>.4&&y<9)tufts.push({x,y:y-.05,z,s:.6+rnd()})}
-const bushes=[];for(let k=0;k<46;k++){const x=rnd()*64-32,z=rnd()*64-32,y=H(x+cx,z+cz);if(M.abs(x+cx-roadX(z+cz))>8&&y>.4&&y<10)bushes.push({x,y:y-.2,z,s:.7+rnd()*.9})}
+for(let k=0;k<260;k++){const x=rnd()*64-32,z=rnd()*64-32,y=H(x+cx,z+cz);if(M.abs(x+cx-roadX(z+cz))>7&&y>.4&&y<9)tufts.push({x,y:y-.05,z,s:.6+rnd()})}
+const bushes=[];for(let k=0;k<105;k++){const x=rnd()*64-32,z=rnd()*64-32,y=H(x+cx,z+cz);if(M.abs(x+cx-roadX(z+cz))>8&&y>.4&&y<10)bushes.push({x,y:y-.2,z,s:.7+rnd()*.9})}
 const lod=new T.LOD();lod.position.set(cx,0,cz);lod.userData={i,j,s:sol};
 [[32,0],[14,100],[7,200]].forEach(([n,dist],l)=>{const g=new T.Group();mesh(terrain(cx,cz,n),ground,g);if(!l)inst(tuftG,tuftM,tufts,g);inst(pines[l],leaf,trees,g);inst(oaks[l],leaf,oak,g);inst(pineCore,coreM,trees,g);inst(oakCore,coreM,oak,g);if(l<2){inst(bushCore,coreM,bushes,g);inst(bushG,leaf,bushes,g)}if(!l){inst(bloomG,pink,bushes.filter((b,i)=>i%5==0),g);inst(bloomG,gold,bushes.filter((b,i)=>i%5==2),g)}if(l<2){inst(trunkG,bark,trees.concat(oak),g);inst(rockG,rockM,rocks,g)}lod.addLevel(g,dist)});
 const rails=[],poles=[],heads=[];for(let z=z0;z<z1;z+=2){const x=roadX(z),a=M.atan(.667*M.cos(z/60));if(!onX(x))continue;
@@ -179,6 +179,37 @@ wheels.forEach(w=>{mesh(new T.TorusGeometry(.6,.1,6,14,M.PI).rotateY(M.PI/2),bla
 const barG=new T.Group();car.add(barG);mesh(box(1.4,.08,.14),black,barG,0,1.08,0);[-.5,-.17,.17,.5].forEach(x=>mesh(box(.2,.13,.1),headM,barG,x,1.18,.02));
 const spare=mesh(tireG,tire,car,0,.3,-2.25).rotation.y=M.PI/2;mesh(box(.9,.22,.1),black,car,0,.08,1.95);mesh(box(1.94,.12,3.82),black,car,0,-.28,0);
 const wing=new T.Group();car.add(wing);mesh(box(2,.07,.45),paint,wing,0,.72,-1.75);[-.7,.7].forEach(x=>mesh(box(.08,.38,.12),black,wing,x,.52,-1.75));
+// Distinct model-specific silhouettes and trim: supercar, luxury SUV, and Jeep.
+const suvKit=new T.Group();car.add(suvKit);
+const jeepKit=new T.Group();car.add(jeepKit);
+const superKit=new T.Group();car.add(superKit);
+// Range Rover cues: taller roofline, panoramic roof, broad grille, side steps and roof rails.
+mesh(box(1.72,.12,1.55),paint,suvKit,0,1.12,-.48);
+mesh(box(1.25,.34,.035),black,suvKit,0,.47,1.91);
+mesh(box(1.05,.08,.045),metal,suvKit,0,.48,1.94);
+[-.92,.92].forEach(x=>{
+  mesh(box(.09,.12,2.5),black,suvKit,x,-.18,0);
+  mesh(box(.07,.07,1.7),metal,suvKit,x,1.2,-.48);
+  mesh(box(.07,.07,.07),black,suvKit,x,1.24,.25);
+});
+mesh(box(1.1,.045,.85),std({color:0x18212a,metalness:.45,roughness:.2}),suvKit,0,1.19,-.48);
+// Jeep cues: squared fender flares, upright grille, chunky bumpers, spare carrier and snorkel.
+[-1,1].forEach(x=>{
+  [-1.35,1.35].forEach(z=>mesh(new T.TorusGeometry(.56,.09,6,20),black,jeepKit,x*1.06,-.48,z).rotation.y=M.PI/2);
+  mesh(box(.12,.85,.12),black,jeepKit,x*.82,.82,-.35);
+});
+mesh(box(1.35,.48,.12),black,jeepKit,0,.58,1.92);
+for(let i=0;i<7;i++)mesh(box(.055,.34,.025),metal,jeepKit,-.48+i*.16,.58,2.0);
+mesh(box(2.05,.18,.32),black,jeepKit,0,-.12,1.98);
+mesh(box(.12,1.0,.12),black,jeepKit,.92,1.05,-.5);
+mesh(box(.13,.12,.13),metal,jeepKit,.92,1.56,-.5);
+mesh(box(1.55,.08,1.45),paint,jeepKit,0,1.1,-.48);
+[-.72,.72].forEach(x=>mesh(box(.09,.12,1.5),black,jeepKit,x,1.2,-.48));
+mesh(tireG,tire,jeepKit,0,.45,-2.18).rotation.y=M.PI/2;
+// Supercar splitter and aerodynamic side skirts.
+mesh(box(1.95,.09,.42),black,superKit,0,-.18,2.0);
+[-.92,.92].forEach(x=>mesh(box(.12,.13,2.6),black,superKit,x,-.2,0));
+
 // contact shadows
 const blobT=tex(64,(u,v)=>[0,0,0]);for(let i=0;i<4096;i++)blobT.image.data[i*4+3]=200*M.max(0,1-M.hypot(i%64-31.5,(i>>6)-31.5)/31);
 const blobM=new T.MeshBasicMaterial({map:blobT,transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-4});
@@ -252,9 +283,9 @@ addEventListener('resize',resize);
 // controls
 const key={},$=id=>document.getElementById(id);
 for(const id of 'LRGBN'){const e=$(id);e.onpointerdown=ev=>{ev.preventDefault();e.setPointerCapture(ev.pointerId);key[id]=1};e.onpointerup=e.onpointercancel=e.onlostpointercapture=()=>key[id]=0;e.oncontextmenu=ev=>ev.preventDefault()}
-const VM=[10,18,27,36,46],AC=[16,13,11,10,9];const CARS=[{c:0xe81800,power:1,grip:1,roof:1,bar:1,spare:1,wing:0,w:1},{c:0xf2b400,power:1.3,grip:.95,roof:0,bar:0,spare:0,wing:1,w:.95},{c:0x0f7a3a,power:.9,grip:1.25,roof:1,bar:1,spare:1,wing:0,w:1.18}];
+const VM=[10,18,27,36,46],AC=[16,13,11,10,9];const CARS=[{c:0xd71920,power:1.65,grip:.92,roof:1,bar:0,spare:0,wing:1,w:.82,model:'super'},{c:0x263b50,power:1.18,grip:1.12,roof:1,bar:0,spare:0,wing:0,w:1.12,model:'suv'},{c:0x176b3a,power:.98,grip:1.42,roof:1,bar:1,spare:1,wing:0,w:1.22,model:'jeep'}];
 let PICK=CARS[0],started=0;
-function choose(i){PICK=CARS[i];paint.color.setHex(PICK.c);roof.visible=!!PICK.roof;barG.visible=!!PICK.bar;spare.visible=!!PICK.spare;wing.visible=!!PICK.wing;wheels.forEach(w=>w.s.scale.setScalar(PICK.w));[0,1,2].forEach(k=>$('c'+k).className=k==i?'on':'')}
+function choose(i){PICK=CARS[i];paint.color.setHex(PICK.c);roof.visible=!!PICK.roof;barG.visible=!!PICK.bar;spare.visible=!!PICK.spare;wing.visible=!!PICK.wing;suvKit.visible=PICK.model==='suv';jeepKit.visible=PICK.model==='jeep';superKit.visible=PICK.model==='super';cabin.scale.set(PICK.model==='super'?.88:1,PICK.model==='super'?.82:PICK.model==='suv'?1.12:1,PICK.model==='super'?.9:1);wheels.forEach(w=>w.s.scale.setScalar(PICK.w));[0,1,2].forEach(k=>$('c'+k).className=k==i?'on':'')}
 [0,1,2].forEach(i=>$('c'+i).onclick=()=>choose(i));choose(0);
 $('go').onclick=()=>{started=1;ly=lp=0;fuel=100;document.body.classList.remove('menu')};
 let gear=0,manual=0,fuel=100,nitro=100;const flame=particles(160,0,new T.Color(6,1.8,.3),.45);
@@ -276,6 +307,7 @@ w.s.position.y=clamp(-.5+c,-.72,-.2)}
 const h=H(p.x,p.z),wet=p.y-1<.35,onRoad=M.abs(p.x-roadX(p.z))<4.5,grip=(wet?7:onRoad?16:11)*(rain?.8:1)*(touch&&M.max(touch,.7))*PICK.grip;
 const slopeF=(H(p.x+fx,p.z+fz)-H(p.x-fx,p.z-fz))/2,slopeS=(H(p.x+rx,p.z+rz)-H(p.x-rx,p.z-rz))/2;
 const fl=H(p.x,p.z)<-.7&&p.y<.7;
+// River/lake immersion rinses accumulated mud from the body and tyres.\nif(fl) mudA=M.max(0,mudA-dt*2.8);
 if(!manual){if(gear<4&&vf>VM[gear]*.9)gear++;else if(gear&&vf<VM[gear-1]*.7)gear--}
 let drive=key.G&&fuel>0&&vf<VM[gear]?AC[gear]*S.thr*PICK.power*(gear?clamp(vf/VM[gear-1]+.15,.15,1):1):0;if(key.B)drive=vf>.5?-20:fuel>0?-7:0;
 if(fl){ay+=clamp((.6-p.y)*14+M.sin(waterU.t.value*2),0,18)-v.y*3;vf+=fx*2*dt;vs+=(rx*2-vs*.8)*dt;S.pitch*=.97;S.roll+=(M.sin(waterU.t.value*1.7)*.07-S.roll)*dt*2}
@@ -312,7 +344,7 @@ let vf=0;for(let i=0;i<3;i++)vf=step(dt/3);
 const sz=stZ(S.p.z),nd=M.hypot(S.p.x-roadX(sz)-11,S.p.z-sz);
 nitro=M.min(100,nitro+(nd<9?30:4)*dt);
 fuel=clamp(fuel+(nd<9&&M.abs(vf)<2?18:key.G?-.35-M.abs(vf)/VM[gear]*.25:-.05)*dt,0,100);mtM.userData.m.position.set(S.p.x,0,S.p.z);stream(S.p.x,S.p.z,1);water.position.set(S.p.x,0,S.p.z);if(M.abs(S.p.z-roadAt)>80){roadAt=M.round(S.p.z/8)*8;ribbons.forEach(r=>r.move(roadAt))}
-const off=M.abs(S.p.x-roadX(S.p.z))>4.5;mudA=clamp(mudA+dt*M.abs(vf)*(off?1/60:-1/500),0,1);U.mud.value=mudA;tire.color.setRGB(.043+mudA*.2,.043+mudA*.08,.043);
+const off=M.abs(S.p.x-roadX(S.p.z))>4.5;const inWater=H(S.p.x,S.p.z)<-.7&&S.p.y<1.35;mudA=inWater?M.max(0,mudA-dt*2.2):clamp(mudA+dt*M.abs(vf)*(off?1/60:-1/500),0,1);U.mud.value=mudA;tire.color.setRGB(.043+mudA*.2,.043+mudA*.08,.043);
 if(!started){ly+=dt*.45;for(const i in key)key[i]=0;$('load').style.display='none'}
 if(!drag&&M.abs(vf)>3){ly*=M.exp(-dt);lp*=M.exp(-dt)}
 car.position.copy(S.p);car.rotation.set(S.pitch,S.yaw,S.roll);
